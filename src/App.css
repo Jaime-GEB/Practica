@@ -1,0 +1,705 @@
+/* ============================================
+   GAME BOARD & HUD UPDATES
+   ============================================ */
+.hud-btn-back {
+  background: rgba(255, 255, 255, 0.12);
+  color: #fff;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+}
+
+.hud-btn-back:hover {
+  background: rgba(255, 255, 255, 0.25);
+}
+
+/* ============================================
+   GAME SELECTOR PAGE (MENU LAUNCHER)
+   ============================================ */
+.selector-page {
+  min-height: 100vh;
+  width: 100vw;
+  background:
+    radial-gradient(circle at 20% 20%, rgba(99, 102, 241, 0.15) 0%, transparent 40%),
+    radial-gradient(circle at 80% 80%, rgba(236, 72, 153, 0.15) 0%, transparent 40%),
+    linear-gradient(135deg, #0f172a 0%, #1e1b4b 50%, #0f172a 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 40px 20px;
+  overflow-y: auto;
+}
+
+.selector-container {
+  max-width: 1100px;
+  width: 100%;
+}
+
+.selector-header {
+  text-align: center;
+  margin-bottom: 48px;
+}
+
+.arcade-badge {
+  display: inline-block;
+  padding: 6px 16px;
+  background: rgba(129, 140, 248, 0.15);
+  border: 1px solid rgba(129, 140, 248, 0.4);
+  color: #818cf8;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 3px;
+  border-radius: 20px;
+  margin-bottom: 16px;
+  text-transform: uppercase;
+}
+
+.selector-title {
+  font-size: 2.8rem;
+  font-weight: 800;
+  letter-spacing: -1px;
+  background: linear-gradient(135deg, #ffffff 0%, #cbd5e1 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  margin-bottom: 12px;
+}
+
+.selector-subtitle {
+  font-size: 1.1rem;
+  color: #94a3b8;
+  font-weight: 400;
+}
+
+.game-cards-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 28px;
+}
+
+.game-card {
+  background: rgba(30, 41, 59, 0.6);
+  backdrop-filter: blur(16px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 24px;
+  overflow: hidden;
+  cursor: pointer;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  display: flex;
+  flex-direction: column;
+}
+
+.game-card:hover {
+  transform: translateY(-8px);
+  border-color: rgba(255, 255, 255, 0.25);
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.5);
+}
+
+.solitaire-card:hover {
+  box-shadow: 0 20px 40px rgba(34, 197, 94, 0.25);
+}
+
+.tetris-card:hover {
+  box-shadow: 0 20px 40px rgba(168, 85, 247, 0.25);
+}
+
+.suika-card:hover {
+  box-shadow: 0 20px 40px rgba(239, 68, 68, 0.25);
+}
+
+.card-banner {
+  height: 130px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+}
+
+.solitaire-banner {
+  background: linear-gradient(135deg, #15803d 0%, #166534 100%);
+}
+
+.tetris-banner {
+  background: linear-gradient(135deg, #7e22ce 0%, #4c1d95 100%);
+}
+
+.suika-banner {
+  background: linear-gradient(135deg, #b91c1c 0%, #047857 100%);
+}
+
+.card-icon {
+  font-size: 3.5rem;
+  filter: drop-shadow(0 4px 12px rgba(0, 0, 0, 0.4));
+}
+
+.card-body {
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+
+.card-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 12px;
+}
+
+.card-header h3 {
+  font-size: 1.35rem;
+  font-weight: 700;
+  color: #fff;
+}
+
+.tag-badge {
+  padding: 4px 10px;
+  border-radius: 8px;
+  font-size: 0.7rem;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+
+.card-tag {
+  background: rgba(34, 197, 94, 0.2);
+  color: #4ade80;
+}
+
+.tetris-tag {
+  background: rgba(168, 85, 247, 0.2);
+  color: #c084fc;
+}
+
+.suika-tag {
+  background: rgba(239, 68, 68, 0.2);
+  color: #fca5a5;
+}
+
+.card-desc {
+  font-size: 0.9rem;
+  color: #94a3b8;
+  line-height: 1.5;
+  margin-bottom: 20px;
+}
+
+.card-features {
+  display: flex;
+  gap: 10px;
+  font-size: 0.76rem;
+  color: #cbd5e1;
+  margin-bottom: 24px;
+  flex-wrap: wrap;
+}
+
+.play-btn {
+  width: 100%;
+  padding: 12px;
+  border-radius: 12px;
+  border: none;
+  font-family: var(--font);
+  font-size: 0.95rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  margin-top: auto;
+}
+
+.solitaire-play {
+  background: linear-gradient(135deg, #22c55e, #15803d);
+  color: #fff;
+  box-shadow: 0 4px 14px rgba(34, 197, 94, 0.4);
+}
+
+.solitaire-play:hover {
+  background: linear-gradient(135deg, #4ade80, #16a34a);
+}
+
+.tetris-play {
+  background: linear-gradient(135deg, #a855f7, #7e22ce);
+  color: #fff;
+  box-shadow: 0 4px 14px rgba(168, 85, 247, 0.4);
+}
+
+.tetris-play:hover {
+  background: linear-gradient(135deg, #c084fc, #9333ea);
+}
+
+.suika-play {
+  background: linear-gradient(135deg, #ef4444, #b91c1c);
+  color: #fff;
+  box-shadow: 0 4px 14px rgba(239, 68, 68, 0.4);
+}
+
+.suika-play:hover {
+  background: linear-gradient(135deg, #f87171, #dc2626);
+}
+
+/* ============================================
+   TETRIS PAGE STYLES
+   ============================================ */
+.tetris-page {
+  width: 100vw;
+  height: 100vh;
+  background: linear-gradient(135deg, #090d16 0%, #111827 50%, #090d16 100%);
+  display: flex;
+  flex-direction: column;
+  color: #fff;
+  overflow: hidden;
+}
+
+.arcade-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 24px;
+  background: rgba(15, 23, 42, 0.8);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.back-menu-btn {
+  padding: 8px 16px;
+  border-radius: 8px;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  background: rgba(255, 255, 255, 0.08);
+  color: #fff;
+  font-family: var(--font);
+  font-size: 0.85rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.back-menu-btn:hover {
+  background: rgba(255, 255, 255, 0.18);
+  transform: translateX(-2px);
+}
+
+.tetris-logo {
+  font-size: 1.6rem;
+  font-weight: 900;
+  letter-spacing: 6px;
+  background: linear-gradient(135deg, #00f0f0, #a000f0, #f00000);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.header-actions {
+  display: flex;
+  gap: 10px;
+}
+
+.arcade-btn {
+  padding: 8px 16px;
+  border-radius: 8px;
+  border: none;
+  font-family: var(--font);
+  font-size: 0.85rem;
+  font-weight: 600;
+  cursor: pointer;
+  background: rgba(255, 255, 255, 0.1);
+  color: #fff;
+  transition: all 0.2s ease;
+}
+
+.arcade-btn:hover {
+  background: rgba(255, 255, 255, 0.2);
+}
+
+.arcade-btn.danger {
+  background: rgba(239, 68, 68, 0.2);
+  border: 1px solid rgba(239, 68, 68, 0.4);
+  color: #fca5a5;
+}
+
+.arcade-btn.danger:hover {
+  background: rgba(239, 68, 68, 0.35);
+}
+
+.tetris-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex: 1;
+  gap: 28px;
+  padding: 20px;
+}
+
+/* Side Panels */
+.tetris-side-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  width: 180px;
+}
+
+.stat-card {
+  background: rgba(30, 41, 59, 0.5);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 12px;
+  padding: 12px 16px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.stat-label {
+  font-size: 0.7rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 1.5px;
+  color: #94a3b8;
+  margin-bottom: 4px;
+}
+
+.stat-value {
+  font-size: 1.4rem;
+  font-weight: 800;
+  color: #fff;
+}
+
+.stat-value.gold { color: #f59e0b; }
+.stat-value.cyan { color: #06b6d4; }
+
+/* Main Board Grid */
+.tetris-main-board {
+  position: relative;
+  border: 3px solid rgba(255, 255, 255, 0.2);
+  border-radius: 12px;
+  box-shadow: 0 0 30px rgba(0, 240, 240, 0.15), inset 0 0 20px rgba(0, 0, 0, 0.8);
+  overflow: hidden;
+  background: rgba(15, 23, 42, 0.95);
+}
+
+.tetris-board {
+  display: flex;
+  flex-direction: column;
+  width: 280px;
+  height: 560px;
+}
+
+.tetris-row {
+  display: flex;
+  flex: 1;
+}
+
+.tetris-cell {
+  flex: 1;
+  border: 1px solid rgba(255, 255, 255, 0.03);
+  background: transparent;
+  transition: background-color 0.05s ease;
+}
+
+.tetris-cell.filled {
+  border-radius: 3px;
+}
+
+/* Next Piece Preview */
+.next-piece-container {
+  background: rgba(30, 41, 59, 0.5);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 12px;
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.panel-title {
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 1.5px;
+  color: #94a3b8;
+  margin-bottom: 12px;
+}
+
+.next-piece-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.next-piece-row {
+  display: flex;
+  gap: 3px;
+}
+
+.next-piece-cell {
+  width: 22px;
+  height: 22px;
+  border-radius: 3px;
+}
+
+/* Controls Guide */
+.controls-guide {
+  background: rgba(30, 41, 59, 0.5);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 12px;
+  padding: 16px;
+}
+
+.controls-guide h4 {
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 1.5px;
+  color: #94a3b8;
+  margin-bottom: 12px;
+}
+
+.control-row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 8px;
+  font-size: 0.78rem;
+}
+
+.key-badge {
+  background: rgba(255, 255, 255, 0.12);
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  border-radius: 4px;
+  padding: 2px 6px;
+  font-size: 0.7rem;
+  font-weight: 700;
+}
+
+.key-badge.space {
+  padding: 2px 8px;
+}
+
+.control-desc {
+  color: #cbd5e1;
+  margin-left: auto;
+  font-size: 0.75rem;
+}
+
+/* Mobile Touch controls */
+.mobile-touch-controls {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: 8px;
+}
+
+.touch-row {
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+}
+
+.touch-btn {
+  padding: 8px 14px;
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  color: #fff;
+  border-radius: 8px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.touch-btn:active {
+  background: rgba(255, 255, 255, 0.3);
+}
+
+.drop-btn {
+  width: 100%;
+  background: rgba(168, 85, 247, 0.3);
+  border-color: rgba(168, 85, 247, 0.6);
+  font-size: 0.75rem;
+}
+
+/* Modals Overlay */
+.tetris-overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(9, 13, 22, 0.85);
+  backdrop-filter: blur(8px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 50;
+}
+
+.overlay-content {
+  text-align: center;
+  padding: 24px;
+}
+
+.overlay-content h2 {
+  font-size: 2.2rem;
+  font-weight: 900;
+  letter-spacing: 4px;
+  margin-bottom: 8px;
+}
+
+.overlay-content p {
+  color: #94a3b8;
+  font-size: 0.85rem;
+  margin-bottom: 20px;
+}
+
+.game-over-title {
+  color: #ef4444;
+  text-shadow: 0 0 16px rgba(239, 68, 68, 0.6);
+}
+
+.final-score-text {
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  font-size: 0.75rem;
+}
+
+.final-score-value {
+  display: block;
+  font-size: 2.5rem;
+  font-weight: 800;
+  color: #f59e0b;
+  margin-bottom: 24px;
+}
+
+.overlay-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.primary-btn {
+  background: linear-gradient(135deg, #06b6d4, #3b82f6);
+  color: #fff;
+  padding: 10px 24px;
+  font-weight: 700;
+  border-radius: 8px;
+}
+
+.secondary-btn {
+  background: rgba(255, 255, 255, 0.1);
+  color: #fff;
+  padding: 10px 24px;
+  border-radius: 8px;
+}
+
+/* ============================================
+   SUIKA GAME STYLES
+   ============================================ */
+.suika-page {
+  width: 100vw;
+  height: 100vh;
+  background: linear-gradient(135deg, #06110d 0%, #0d2818 50%, #06110d 100%);
+  display: flex;
+  flex-direction: column;
+  color: #fff;
+  overflow: hidden;
+}
+
+.suika-logo {
+  font-size: 1.6rem;
+  font-weight: 900;
+  letter-spacing: 4px;
+  background: linear-gradient(135deg, #ff4d6d, #ffb703, #2b9348);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.suika-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex: 1;
+  gap: 28px;
+  padding: 16px;
+}
+
+.suika-side-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  width: 200px;
+}
+
+.next-fruit-card {
+  background: rgba(30, 41, 59, 0.5);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 12px;
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.next-fruit-bubble {
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 2.2rem;
+  margin: 10px 0 6px;
+  box-shadow: 0 0 16px rgba(255, 255, 255, 0.2);
+  border: 2px solid rgba(255, 255, 255, 0.3);
+}
+
+.next-fruit-name {
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: #cbd5e1;
+}
+
+.suika-canvas-wrapper {
+  position: relative;
+  border: 4px solid rgba(255, 255, 255, 0.2);
+  border-radius: 16px;
+  box-shadow: 0 0 35px rgba(43, 147, 72, 0.25), inset 0 0 20px rgba(0, 0, 0, 0.9);
+  overflow: hidden;
+  background: rgba(15, 23, 42, 0.95);
+  cursor: crosshair;
+}
+
+.suika-canvas {
+  display: block;
+}
+
+/* Evolution Guide Card */
+.evolution-card {
+  background: rgba(30, 41, 59, 0.5);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 12px;
+  padding: 16px;
+  max-height: 480px;
+  overflow-y: auto;
+}
+
+.evolution-card h4 {
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 1.5px;
+  color: #94a3b8;
+  margin-bottom: 12px;
+  text-align: center;
+}
+
+.evolution-list {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.evolution-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: rgba(255, 255, 255, 0.04);
+  padding: 4px 10px;
+  border-radius: 8px;
+  border: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.evolution-emoji {
+  font-size: 1.2rem;
+}
+
+.evolution-name {
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: #e2e8f0;
+}
